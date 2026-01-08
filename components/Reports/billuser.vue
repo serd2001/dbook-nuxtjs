@@ -1,0 +1,126 @@
+<template>
+  <v-app class="font">
+    <v-card class="ma-2 elevation-0">
+      <v-row>
+        <v-col cols="12">
+          <v-row no-gutters class="justify-center mt-5">
+            <p style="font-size: 1.2rem">ສາທາລະນະລັດ ປະຊາທິປະໄຕ ປະຊາຊົນລາວ</p>
+          </v-row>
+          <v-row no-gutters class="justify-center">
+            <p style="font-size: 1.2rem">
+              ສັນຕິພາບ ເອກະລາດ ປະຊາທິປະໄຕ ເອກະພາບ ວັດຖະນາຖາວອນ
+            </p>
+          </v-row>
+          <v-row no-gutters class="justify-center mt-3">
+            <p style="font-size: 2rem; text-decoration: bold">
+              ລາຍງານປື້ມຂາຍດີ
+            </p>
+          </v-row>
+          <v-row no-gutters class="justify-center mt-3">
+            <v-divider class="black"></v-divider>
+            <p style="font-size: 2rem; text-decoration: bold">*****</p>
+            <v-divider class="black"></v-divider>
+          </v-row>
+        </v-col>
+      </v-row>
+      <v-row no-gutters>
+        <v-col cols="6">
+          <p style="font-size: 1.4rem">ຮ້ານຂາຍປື້ມດີບຸກ</p>
+          <p>ໂທລະສັບ: 020 76878346</p>
+
+          <p>ອີເມວ: dbook123@gmail.com</p>
+          <p>ຕັ້ງຢູ່: ບ້ານຕານມີໄຊ, ເມືອງ ໄຊທານີ, ນະຄອນຫຼວງວຽງຈັນ</p>
+        </v-col>
+        <v-col cols="6" class="align-end align-content-end">
+          <v-row class="justify-end">
+            <v-card class="mr-5 elevation-0" v-if="first_date && end_date">
+              <p>ວັນທີ່:{{ $moment(first_date).format("YYYY-MM-DD") }}</p>
+              <p>ຫາວັນທີ່:{{ $moment(end_date).format("YYYY-MM-DD") }}</p>
+              <!-- <p>ເວລາ:{{ time }}</p> -->
+            </v-card>
+          </v-row>
+        </v-col>
+      </v-row>
+      <v-row no-gutters class>
+        <v-progress-linear value="100" height="1"></v-progress-linear>
+      </v-row>
+      <v-row no-gutters class>
+        <v-card width="100%" class="mt-2 elevation-0">
+          <v-data-table
+            :headers="header"
+            :items="report"
+            :items-per-page="100"
+            item-key="No"
+            sort-by="No"
+            class="elevation-0"
+            hide-default-footer
+          >
+            <template #[`item.idx`]="{ index }">
+              <div>{{ index + 1 }}</div>
+            </template>
+          </v-data-table>
+          <v-divider class></v-divider>
+        </v-card>
+      </v-row>
+    </v-card>
+  </v-app>
+</template>
+<script>
+export default {
+  name: "billuser",
+  layout: "login",
+  data() {
+    return {
+      header: [
+        {
+          text: "ລຳດັບ",
+          value: "idx",
+        },
+        {
+          text: "ຊື່",
+          value: "name",
+        },
+        {
+          text: "ນາມສະກຸນ",
+          value: "surname",
+        },
+        {
+          text: "ວັນເດືອນປີເກີດ",
+          value: "dob",
+        },
+        {
+          text: "ເບີໂທ",
+          value: "phone",
+        },
+        {
+          text: "ລະຫັດຜ່ານ",
+          value: "password",
+        },
+      ],
+      report: [],
+      first_date: "",
+      end_date: "",
+    };
+  },
+  computed: {},
+  mounted() {
+    this.getReportUser();
+  },
+
+  created() {
+    this.end_date = this.$route.query.end_date;
+    this.first_date = this.$route.query.first_date;
+  },
+  methods: {
+    async getReportUser() {
+      const res = await this.$axios.get("/getUserDataByDateRange", {
+        params: {
+          first_date: this.picker,
+          second_date: this.picker2,
+        },
+      });
+      this.report = res.data.data;
+    },
+  },
+};
+</script>

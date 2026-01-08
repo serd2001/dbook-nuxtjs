@@ -1,0 +1,113 @@
+@font-face {
+    font-family: 'Noto Sans Lao';
+    font-style: normal;
+    font-weight: 400;
+    src: url(../fonts/NotoSansLao-Regular.eot);
+    src: url(../fonts/NotoSansLao-Regular.eot?#iefix) format('embedded-opentype'),
+      url(../fonts/NotoSansLao-Regular.woff2) format('woff2'),
+      url(../fonts/NotoSansLao-Regular.woff) format('woff'),
+      url(../fonts/NotoSansLao-Regular.ttf) format('truetype');
+  }
+  
+  * {
+  
+    font-family: "Arial", "Angsana New", "Poppins", "Noto Sans Lao", "Phetsarath OT", "Saysettha OT", "Saysettha Lao", "sans-serif" !important;
+  }
+  body {
+  
+    font-family: "Arial", "Angsana New", "Poppins", "Noto Sans Lao", "Phetsarath OT", "Saysettha OT", "Saysettha Lao", "sans-serif" !important;margin-top: 2rem;background-color: #fafafa;
+  }
+  
+  body div {
+  
+    font-family: "Arial", "Angsana New", "Poppins", "Noto Sans Lao", "Phetsarath OT", "Saysettha OT", "Saysettha Lao", "sans-serif" !important;
+  }
+  .span {
+    display: block;
+    margin-top: 7px;
+    height: 10px;
+    width: 10px;
+    border-radius: 100%;
+    background: #e25555;
+  }
+  .bottom-bar {
+    z-index: 1;
+    height: 60px;
+    position: absolute;
+    bottom: 0%;
+    width: 100%;
+    color: white;
+  }
+  
+  .table-responsiveList {
+    overflow-y: scroll;
+    /* height: 90%; */
+   height: 74vh;
+  }
+  /* mick */
+  
+  .table-responsive-dashboard {
+    overflow-y: scroll;
+    /* height: 90%; */
+   height: 440px;
+  }
+  .table-responsive-dashboard table  thead tr {
+    /* color: #ffffff; */
+    position: sticky;
+    top: 0;
+    text-align: left;
+    background-color: #CE3B3B; color: white;
+    z-index: 1;
+  }
+  .table-responsive table  thead tr {
+    /* color: #ffffff; */
+    position: sticky;
+    top: 0;
+    text-align: left;
+    background-color: #CE3B3B; color: white;
+    z-index: 1;
+  }
+  .table{
+    min-width: 400px;
+    border-collapse: collapse;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+  }
+   
+  
+  
+   table  thead tr th {
+   color: white!important;
+  }
+  
+  .table th,
+  .table td {
+    padding: 12px 15px;
+  }
+  .table tbody tr {
+    border-bottom: 1px solid #dddddd;
+  }
+  .table thead tr {
+    border-bottom: 1px solid #dddddd;
+  }
+  .table-responsive tr:nth-child(even) {
+    background-color: #F7F8F9;
+  }
+  .table-responsive tr:hover {
+    background-color: #ffe0df;
+  }
+  .table-responsive{
+    overflow-y: scroll;
+   height: 74vh;
+  }
+  
+  .span-title{
+    display: flex;
+    justify-content: center;
+    height: 45px;
+    padding-left: 1rem;
+    background-color: #ce3b3b;
+    color: white;
+    font-size: 14px;
+    font-weight: bolder;
+    
+  }
